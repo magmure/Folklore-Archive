@@ -1,0 +1,47 @@
+:root{--ink:#0e2433;--teal:#15525e;--ivory:#f1e8d2;--gold:#c9a24a;--kilim:#9a3a24;--line:rgba(201,162,74,.35)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.7 "Noto Sans",system-ui,sans-serif;color:var(--ivory);background:var(--ink) radial-gradient(1200px 500px at 50% -10%,#1b4a5a 0,transparent 70%) no-repeat;min-height:100vh}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;font-weight:700;line-height:1.2}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1040px,92%);margin-inline:auto}
+.orn{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M22 2 33 11 22 20 11 11Z' fill='none' stroke='%23c9a24a' stroke-width='1.5'/%3E%3Cpath d='M22 7 27 11 22 15 17 11Z' fill='%239a3a24'/%3E%3C/svg%3E") repeat-x center}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:1.5rem;justify-content:space-between;align-items:center;padding:.9rem 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--ivory);font:700 .95rem/1.3 "Noto Serif",serif}
+.logo{position:relative;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font:700 1.4rem "Noto Serif",serif;color:var(--gold);overflow:hidden;flex:none}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--ink)}
+nav ul{display:flex;gap:.4rem;list-style:none;padding:0}
+nav li a{display:block;padding:.45rem 1rem;border-radius:2rem;text-decoration:none;color:var(--ivory)}
+nav li a:hover,nav li a[aria-current]{background:var(--gold);color:var(--ink)}
+.hero{text-align:center;padding:4.5rem 0 3.5rem}
+.hero .logo{width:120px;height:120px;font-size:3.2rem;margin:0 auto 1.5rem}
+.academy{font:600 1.1rem/1.5 "Noto Serif",serif;color:var(--gold);max-width:30ch;margin:0 auto 1rem}
+.hero h1{font-size:clamp(2.6rem,8vw,5.2rem);letter-spacing:.01em;margin-bottom:1rem}
+.hero p.lead{max-width:52ch;margin:0 auto 2rem;opacity:.9}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);padding:.85rem 2.2rem;border-radius:3rem;font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--ivory);transform:translateY(-2px)}
+section{padding:3rem 0}
+section h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:1rem;color:var(--gold)}
+.text{max-width:68ch}
+.text p+p{margin-top:1rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.slot{position:relative;aspect-ratio:4/3;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;color:rgba(241,232,210,.5);overflow:hidden;background:rgba(255,255,255,.03)}
+.slot::before{content:"Фото орны";position:absolute}
+.slot img{position:relative;width:100%;height:100%;object-fit:cover}
+.slot figcaption{position:absolute;left:0;right:0;bottom:0;padding:.5rem .8rem;background:rgba(14,36,51,.85);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 2.5rem;text-align:center;font-size:.9rem;opacity:.8}
+.filters{display:flex;gap:.6rem;margin:1.2rem 0 2rem;flex-wrap:wrap}
+.filters button{font:inherit;cursor:pointer;background:none;color:var(--ivory);border:1px solid var(--gold);padding:.4rem 1.2rem;border-radius:2rem}
+.filters button[aria-pressed=true]{background:var(--gold);color:var(--ink);font-weight:700}
+.page-head{padding:3rem 0 0}
+.page-head h1{font-size:clamp(2rem,6vw,3.2rem)}
+.track{display:grid;grid-template-columns:1fr 1.2fr;gap:1rem 2rem;align-items:center;padding:1.2rem 1.4rem;margin-bottom:.9rem;background:rgba(255,255,255,.04);border-left:4px solid var(--kilim);border-radius:4px}
+.track h3{font-size:1.2rem}
+.track small{opacity:.75}
+.tag{display:inline-block;margin-right:.5rem;padding:0 .7rem;border-radius:2rem;background:var(--teal);font-size:.8rem}
+.track audio{width:100%;height:40px}
+.empty{opacity:.7}
+@media(max-width:700px){.track{grid-template-columns:1fr}nav .wrap{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

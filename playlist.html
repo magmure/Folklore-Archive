@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="kk"><head><title>Плейлист — Фольклорлық архив</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@600;700&display=swap&subset=cyrillic-ext" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="index.html"><span class="logo">Ж<img src="images/logo.png" alt="" onerror="this.remove()"></span><span>Темірбек Жүргенов<br>атындағы академия</span></a>
+<ul><li><a href="index.html" >Басты бет</a></li><li><a href="playlist.html" aria-current="page">Плейлист</a></li></ul>
+</div></nav>
+<header class="page-head wrap"><h1>Плейлист</h1><p class="lead">Ән мен күй жазбалары. Тыңдау үшін ойнату батырмасын басыңыз.</p></header>
+<main class="wrap">
+<div class="filters" role="group" aria-label="Сүзгі">
+<button data-f="all" aria-pressed="true">Барлығы</button>
+<button data-f="Ән" aria-pressed="false">Әндер</button>
+<button data-f="Күй" aria-pressed="false">Күйлер</button>
+</div>
+<div id="list"></div>
+</main>
+<div class="orn" aria-hidden="true"></div>
+<footer><div class="wrap">Фольклорлық архив · Темірбек Жүргенов атындағы академия</div></footer>
+<script>
+/* Жаңа жазба қосу: аудиофайлды audio папкасына салып, төмендегі тізімге жол қосыңыз.
+   type: "Ән" немесе "Күй" */
+const tracks=[
+{title:"Жазба атауы 1",who:"Орындаушы, өңір, жылы",type:"Ән",file:"audio/zhazba1.mp3"},
+{title:"Жазба атауы 2",who:"Орындаушы, өңір, жылы",type:"Күй",file:"audio/zhazba2.mp3"},
+{title:"Жазба атауы 3",who:"Орындаушы, өңір, жылы",type:"Ән",file:"audio/zhazba3.mp3"}
+];
+const list=document.getElementById("list");
+function show(f){
+  list.innerHTML="";
+  const items=tracks.filter(t=>f==="all"||t.type===f);
+  if(!items.length){list.innerHTML='<p class="empty">Бұл санатта жазба әзірге жоқ.</p>';return}
+  items.forEach(t=>{
+    const d=document.createElement("article");d.className="track";
+    d.innerHTML='<div><h3></h3><small><span class="tag"></span></small></div><audio controls preload="none"></audio>';
+    d.querySelector("h3").textContent=t.title;
+    d.querySelector("small").append(t.who);
+    d.querySelector(".tag").textContent=t.type;
+    d.querySelector("audio").src=t.file;
+    list.append(d);
+  });
+}
+list.addEventListener("play",e=>{list.querySelectorAll("audio").forEach(a=>{if(a!==e.target)a.pause()})},true);
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  show(b.dataset.f);
+});
+show("all");
+</script>
+</body></html>
