@@ -35,7 +35,7 @@ function show(f){
     d.querySelector("h3").textContent=t.title;
     d.querySelector("small").append(t.who);
     d.querySelector(".tag").textContent=t.type;
-    d.querySelector("audio").src=t.file;
+    d.querySelector("audio").src="audio/"+t.file;
     list.append(d);
   });
 }
