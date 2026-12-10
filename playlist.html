@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="kk"><head><title>Плейлист — Фольклорлық архив</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясының Дәстүрлі музыкалық өнер кафедрасының фольклорлық архиві: қазақтың халық әндері мен күйлерінің аудиожазбалары."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@600;700&display=swap&subset=cyrillic-ext" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<html lang="kk"><head><title>Плейлист — Фольклорлық архив</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясының Дәстүрлі музыкалық өнер кафедрасының фольклорлық архиві: қазақтың халық әндері мен күйлерінің аудиожазбалары."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@600;700&display=swap&subset=cyrillic-ext" rel="stylesheet"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c8c'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23c9a24a'/%3E%3Cpath d='M16 11l4.5 5-4.5 5-4.5-5z' fill='%239a3a24'/%3E%3C/svg%3E"><meta name="theme-color" content="#0f5c8c"><meta property="og:type" content="website"><meta property="og:locale" content="kk_KZ"><meta property="og:title" content="Плейлист — Фольклорлық архив"><meta property="og:description" content="Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясының Дәстүрлі музыкалық өнер кафедрасының фольклорлық архиві: қазақтың халық әндері мен күйлерінің аудиожазбалары."><meta property="og:image" content="https://kaznaifolkarchive.com/images/logo.jpeg"><link rel="stylesheet" href="style.css"></head>
 <body>
 <nav><div class="wrap">
 <a class="brand" href="https://kaznai.kz"><span class="logo"><img src="images/logo.jpeg" alt="" onerror="this.parentNode.remove()"></span><span>Темірбек Жүргенов<br>атындағы Қазақ ұлттық өнер академиясы</span></a>
@@ -11,6 +11,7 @@
 <button data-f="all" aria-pressed="true">Барлығы</button>
 <button data-f="Ән" aria-pressed="false">Әндер</button>
 <button data-f="Күй" aria-pressed="false">Күйлер</button>
+<input type="search" id="q" placeholder="Іздеу" aria-label="Іздеу" autocomplete="off">
 </div>
 <div id="list"></div>
 </main>
@@ -24,33 +25,52 @@ const tracks=[
 {title:"Жазба атауы 3",performer:"Орындаушы",region:"Өңір",year:"Жылы",type:"Ән",file:"audio3.mp3"}
 ];
 const list=document.getElementById("list");
-function show(f){
+let F="all",q="",cur=-1,view=[];
+function show(f){if(f)F=f;
   list.innerHTML="";
-  const items=tracks.map((t,i)=>Object.assign({n:i+1},t)).filter(t=>f==="all"||t.type===f);
+  const k=q.trim().toLowerCase();const items=view=tracks.map((t,i)=>Object.assign({n:i+1},t)).filter(t=>(F==="all"||t.type===F)&&(!k||[t.title,t.performer,t.region,t.year].join(" ").toLowerCase().includes(k)));
   if(!items.length){list.innerHTML='<p class="empty">Бұл санатта жазба әзірге жоқ.</p>';return}
   items.forEach(t=>{
     const d=document.createElement("article");d.className="track";
-    d.innerHTML='<span class="no"></span><div><h3></h3><p class="info"></p><svg class="tdom" viewBox="0 0 100 30" aria-hidden="true" focusable="false"><path class="d-body" d="M3 15C3 6 15 2 26 7c5 2 7 5 11 6.5v3C33 18 31 21 26 23 15 28 3 24 3 15Z"/><rect class="d-neck" x="36" y="13.4" width="54" height="3.2" rx="1.2"/><path class="d-head" d="M88 11.5h8a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-8z"/><circle class="d-hole" cx="15" cy="15" r="3.6"/><line class="d-str" x1="22" y1="14.3" x2="92" y2="14.3"/><line class="d-str d-str2" x1="22" y1="15.7" x2="92" y2="15.7"/></svg></div><audio controls preload="none"></audio>';
+    d.innerHTML='<span class="no"></span><div><h3></h3><p class="info"></p><svg class="tdom" viewBox="0 0 100 30" aria-hidden="true" focusable="false"><path class="d-body" d="M3 15C3 6 15 2 26 7c5 2 7 5 11 6.5v3C33 18 31 21 26 23 15 28 3 24 3 15Z"/><rect class="d-neck" x="36" y="13.4" width="54" height="3.2" rx="1.2"/><path class="d-head" d="M88 11.5h8a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-8z"/><circle class="d-hole" cx="15" cy="15" r="3.6"/><line class="d-str" x1="22" y1="14.3" x2="92" y2="14.3"/><line class="d-str d-str2" x1="22" y1="15.7" x2="92" y2="15.7"/></svg></div><div class="act"></div><i class="pr"></i>';
     d.querySelector(".no").textContent="№ "+String(t.n).padStart(3,"0");
     d.querySelector("h3").textContent=t.title;
     const info=d.querySelector(".info");
     const tag=document.createElement("span");tag.className="tag";tag.textContent=t.type;
     info.append(tag,[t.performer,t.region,t.year].filter(Boolean).join(", "));
-    d.querySelector("audio").src="audio/"+t.file;
+    d.dataset.f=t.file;
+    const a=d.querySelector(".act");a.innerHTML='<button class="pl" aria-label="Ойнату">'+ic+'</button><a class="dl" download aria-label="Жүктеу">'+dlI+'</a>';
+    a.querySelector("a").href="audio/"+t.file;
+    a.querySelector("button").onclick=()=>go(items.indexOf(t));
+    d.classList.toggle("playing",!au.paused&&t.file===cur);
     list.append(d);
   });
 }
-list.addEventListener("play",e=>{list.querySelectorAll("audio").forEach(a=>{if(a!==e.target)a.pause()})},true);
-/* ән ойнағанда жолдағы домбыра ішегі діріл қағады */
-function mark(e,on){const c=e.target.closest&&e.target.closest(".track");if(!c)return;if(on)list.querySelectorAll(".track.playing").forEach(x=>x.classList.remove("playing"));c.classList.toggle("playing",on)}
-list.addEventListener("play",e=>mark(e,true),true);
-list.addEventListener("pause",e=>mark(e,false),true);
-list.addEventListener("ended",e=>mark(e,false),true);
+const $=id=>document.getElementById(id),au=new Audio(),bar=$("bar"),rg=$("rg"),bt=$("bt"),bi=$("bi"),tc=$("tc"),td=$("td");
+const ic='<svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',dlI='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const T=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+const pl=()=>au.play().catch(()=>{}),idx=()=>view.findIndex(t=>t.file===cur);
+function sync(){const p=!au.paused;bar.classList.toggle("playing",p);list.querySelectorAll(".track").forEach(r=>r.classList.toggle("playing",p&&r.dataset.f===cur))}
+function load(i){const t=view[i];if(!t)return;cur=t.file;au.src="audio/"+t.file;pl();bar.hidden=false;document.body.classList.add("has-bar");
+  bt.textContent=t.title;bi.textContent=[t.performer,t.region,t.year].filter(Boolean).join(", ");
+  list.querySelectorAll(".track").forEach(r=>r.style.removeProperty("--p"));tick()}
+function go(i){view[i]&&view[i].file===cur?(au.paused?pl():au.pause()):load(i)}
+function tick(){const p=au.duration?au.currentTime/au.duration*100:0;rg.value=p*10;rg.style.setProperty("--p",p+"%");tc.textContent=T(au.currentTime);td.textContent=T(au.duration);
+  const r=[...list.children].find(x=>x.dataset.f===cur);if(r)r.style.setProperty("--p",p+"%")}
+au.ontimeupdate=au.onloadedmetadata=tick;
+au.onplay=au.onpause=sync;
+au.onended=()=>view.length>1?load((idx()+1)%view.length):sync();
+rg.oninput=()=>{if(au.duration)au.currentTime=rg.value/1000*au.duration};
+$("pp").onclick=()=>{if(cur!==-1)au.paused?pl():au.pause()};
+$("nx").onclick=()=>load((idx()+1)%view.length);
+$("pv").onclick=()=>load((idx()-1+view.length)%view.length);
+$("q").oninput=e=>{q=e.target.value;show()};
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   show(b.dataset.f);
 });
 show("all");
 </script>
+<div id="bar" hidden><div class="bar-in wrap"><div class="ctl"><button class="sm" id="pv" aria-label="Алдыңғы"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pl" id="pp" aria-label="Ойнату"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="sm" id="nx" aria-label="Келесі"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button></div><div class="now"><strong id="bt"></strong><span id="bi"></span></div><div class="seek"><span id="tc">0:00</span><input id="rg" type="range" min="0" max="1000" value="0" aria-label="Жылжыту"><span id="td">0:00</span></div></div></div>
 <footer><div class="wrap"><strong>Фольклорлық архив</strong><span>Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясы</span><a href="https://kaznai.kz">kaznai.kz</a></div></footer>
 </body></html>
