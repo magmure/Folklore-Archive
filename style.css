@@ -92,9 +92,8 @@ nav li a:hover .d-str2,nav li a:focus-visible .d-str2,.btn:hover .d-str2,.btn:fo
 
 /* ===== Қосымша: безендіру және плеер ===== */
 .hero{position:relative;isolation:isolate}
-.hero::after{content:"";position:absolute;right:0;top:50%;translate:0 -50%;width:clamp(200px,36vw,440px);aspect-ratio:64/30;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 30'%3E%3Cg fill='none' stroke='%230f5c8c' stroke-opacity='.2' stroke-width='.7' stroke-linecap='round'%3E%3Cpath d='M32 24C23 24 16 19 16 13c0-5 5-8 9-6 4 2 3 7-1 7-3 0-4-3-2-4'/%3E%3Cpath d='M32 24C41 24 48 19 48 13c0-5-5-8-9-6-4 2-3 7 1 7 3 0 4-3 2-4'/%3E%3C/g%3E%3Cpath d='M32 9l2.6 3.5L32 16l-2.6-3.5z' fill='%239a3a24' fill-opacity='.35'/%3E%3C/svg%3E") no-repeat center/contain}
-@media(max-width:560px){.hero::after{width:170px;top:auto;bottom:.5rem;translate:none}}
-
+.hero{padding-bottom:calc(clamp(3rem,8vh,5rem) + 28px)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%230f5c8c' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M15 14C9 14 6 9 9 6c2-2 5 0 4 2.5'/%3E%3Cpath d='M41 14c6 0 9-5 6-8-2-2-5 0-4 2.5'/%3E%3Cpath d='M15 14c-6 0-9 5-6 8 2 2 5 0 4-2.5'/%3E%3Cpath d='M41 14c6 0 9 5 6 8-2 2-5 0-4-2.5'/%3E%3C/g%3E%3Cpath d='M28 2 42 14 28 26 14 14Z' fill='%239a3a24'/%3E%3Cpath d='M28 8 36 14 28 20 20 14Z' fill='%23c9a24a'/%3E%3Ccircle cx='28' cy='14' r='2.4' fill='%230f5c8c'/%3E%3C/svg%3E") repeat-x left center/56px 28px}
 .filters{flex-wrap:wrap;align-items:center}
 .filters input{margin-left:auto;font:inherit;font-size:.95rem;padding:.35rem .8rem;width:min(230px,100%);border:1px solid var(--line);border-radius:2px;color:var(--ink);background:#fff}
 .filters input:focus{outline:none;border-color:var(--kok);box-shadow:0 0 0 3px rgba(15,92,140,.15)}

@@ -15,6 +15,7 @@
 </div>
 <div id="list"></div>
 </main>
+<div id="bar" hidden><div class="bar-in wrap"><div class="ctl"><button class="sm" id="pv" aria-label="Алдыңғы"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pl" id="pp" aria-label="Ойнату"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="sm" id="nx" aria-label="Келесі"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button></div><div class="now"><strong id="bt"></strong><span id="bi"></span></div><div class="seek"><span id="tc">0:00</span><input id="rg" type="range" min="0" max="1000" value="0" aria-label="Жылжыту"><span id="td">0:00</span></div></div></div>
 <script>
 /* Жаңа жазба қосу: аудиофайлды audio папкасына салып, төмендегі тізімге жол қосыңыз.
    type: "Ән" немесе "Күй". Бос қалдырған өрісті (мысалы year:"") сайт көрсетпейді.
@@ -71,6 +72,5 @@ document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
 });
 show("all");
 </script>
-<div id="bar" hidden><div class="bar-in wrap"><div class="ctl"><button class="sm" id="pv" aria-label="Алдыңғы"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pl" id="pp" aria-label="Ойнату"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="sm" id="nx" aria-label="Келесі"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button></div><div class="now"><strong id="bt"></strong><span id="bi"></span></div><div class="seek"><span id="tc">0:00</span><input id="rg" type="range" min="0" max="1000" value="0" aria-label="Жылжыту"><span id="td">0:00</span></div></div></div>
 <footer><div class="wrap"><strong>Фольклорлық архив</strong><span>Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясы</span><a href="https://kaznai.kz">kaznai.kz</a></div></footer>
 </body></html>
