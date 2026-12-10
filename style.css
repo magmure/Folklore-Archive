@@ -193,3 +193,23 @@ dialog .meta{margin-bottom:0}
 .tg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme=dark] .i-moon,:root:not([data-theme=dark]) .i-sun{display:none}
 nav ul{align-items:center}
+
+/* ===== Ленталар алынды: орнына домбыра ішегі, тамға, мәтін безендірілуі ===== */
+body::before,.hero::after,footer::before{display:none}
+.hero{padding-bottom:clamp(3rem,8vh,5rem)}
+#bar::before{height:2px;background:var(--gold)}
+.row,footer{position:relative;border-top:0}
+footer{padding-top:2rem}
+.page-head{position:relative}
+.str{position:absolute;left:0;width:100%;height:24px;overflow:visible}
+.str.top{top:-12px}.str.bottom{bottom:-12px}
+.str path{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round}
+.str .peg{fill:var(--gold)}
+.tm{display:block;width:56px;height:56px;margin-bottom:.35rem;border-radius:3px}
+.since{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:start;margin-top:1.6rem}
+.since p{margin:0}
+.yr{font:700 clamp(2.8rem,8vw,4.2rem)/.95 "Noto Serif",Georgia,serif;color:var(--kilim);letter-spacing:-.02em}
+.pi{display:block;width:30px;height:30px;margin-bottom:.7rem;fill:none;stroke:var(--kok);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .yr{color:var(--gold)}
+@media(max-width:820px){.tm{width:48px;height:48px}.since{grid-template-columns:1fr;gap:.4rem}}
+.since+p{margin-top:1.4rem}

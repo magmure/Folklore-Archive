@@ -37,8 +37,8 @@ function show(f){if(f)F=f;
   items.forEach(t=>{
     const d=document.createElement("article");d.className="track";
     d.innerHTML='<span class="no"></span><div><h3></h3><p class="info"></p><svg class="tdom" viewBox="0 0 100 30" aria-hidden="true" focusable="false"><path class="d-body" d="M3 15C3 6 15 2 26 7c5 2 7 5 11 6.5v3C33 18 31 21 26 23 15 28 3 24 3 15Z"/><rect class="d-neck" x="36" y="13.4" width="54" height="3.2" rx="1.2"/><path class="d-head" d="M88 11.5h8a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-8z"/><circle class="d-hole" cx="15" cy="15" r="3.6"/><line class="d-str" x1="22" y1="14.3" x2="92" y2="14.3"/><line class="d-str d-str2" x1="22" y1="15.7" x2="92" y2="15.7"/></svg></div><div class="act"></div><i class="pr"></i>';
-    d.querySelector(".no").textContent="№ "+String(t.n).padStart(3,"0");
-    const ha=document.createElement("a");ha.textContent=t.title;ha.href="#"+String(t.n).padStart(3,"0");d.querySelector("h3").append(ha);
+    const no=d.querySelector(".no");no.innerHTML=tamga(t.n);no.append("№ "+String(t.n).padStart(3,"0"));
+    d.querySelector("h3").textContent=t.title;
     const info=d.querySelector(".info");
     const tag=document.createElement("span");tag.className="tag";tag.textContent=t.type;
     info.append(tag,[t.performer,t.region,t.year].filter(Boolean).join(", "));
@@ -73,6 +73,18 @@ document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   show(b.dataset.f);
 });
+/* әр жазбаның өз тамғасы: нөмірінен жасалатын симметриялы ою */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function tamga(n){const r=rng(n*7919+13),C=["#0f5c8c","#9a3a24","#c9a24a"],P=[
+  c=>`<path d="M4 4C14 4 17 10 14 13c-2 2-5 0-4-2.5" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`,
+  c=>`<path d="M10 3 16 9 10 15 4 9Z" fill="${c}"/>`,
+  c=>`<circle cx="13" cy="13" r="2.6" fill="${c}"/>`,
+  c=>`<path d="M3 17 9 6l6 11Z" fill="${c}"/>`,
+  c=>`<path d="M3 10h14M10 3v14" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`,
+  c=>`<path d="M4 4h8v8H4z" fill="none" stroke="${c}" stroke-width="2"/>`];
+  let g="";const k=2+Math.floor(r()*2);
+  for(let i=0;i<k;i++)g+=`<g transform="translate(${Math.floor(r()*5)},${Math.floor(r()*5)})">`+P[Math.floor(r()*P.length)](C[Math.floor(r()*3)])+"</g>";
+  return '<svg class="tm" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="3" fill="var(--tint)"/><g transform="translate(20 20)">'+[[1,1],[-1,1],[1,-1],[-1,-1]].map(([a,b])=>`<g transform="scale(${a} ${b})">${g}</g>`).join("")+'</g><path d="M20 15 25 20 20 25 15 20Z" fill="#c9a24a"/></svg>'}
 /* домбыра ішегі: ойнағанда діріл қағады */
 const st=$("st"),sv=[...st.querySelectorAll("svg")],RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let amp=0,raf=0;
@@ -108,4 +120,5 @@ show("all");openHash();
 </script>
 <footer><div class="wrap"><strong>Фольклорлық архив</strong><span>Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясы</span><a href="https://kaznai.kz">kaznai.kz</a></div></footer>
 <script>var tg=document.getElementById("tg"),rt=document.documentElement;function mk(){tg.setAttribute("aria-pressed",rt.dataset.theme==="dark")}mk();tg.onclick=function(){var t=rt.dataset.theme==="dark"?"light":"dark";rt.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}mk()}</script>
+<script src="strings.js"></script>
 </body></html>
