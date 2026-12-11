@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="kk"><head><title>Плейлист — Фольклорлық архив</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясының Дәстүрлі музыкалық өнер кафедрасының фольклорлық архиві: қазақтың халық әндері мен күйлерінің аудиожазбалары."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@600;700&display=swap&subset=cyrillic-ext" rel="stylesheet"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c8c'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23c9a24a'/%3E%3Cpath d='M16 11l4.5 5-4.5 5-4.5-5z' fill='%239a3a24'/%3E%3C/svg%3E"><meta name="theme-color" content="#0f5c8c"><meta property="og:type" content="website"><meta property="og:locale" content="kk_KZ"><meta property="og:title" content="Плейлист — Фольклорлық архив"><meta property="og:description" content="Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясының Дәстүрлі музыкалық өнер кафедрасының фольклорлық архиві: қазақтың халық әндері мен күйлерінің аудиожазбалары."><meta property="og:image" content="https://kaznaifolkarchive.com/images/logo.jpeg"><script>var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script><link rel="canonical" href="https://kaznaifolkarchive.com/playlist.html"><meta property="og:url" content="https://kaznaifolkarchive.com/playlist.html"><meta name="twitter:card" content="summary"><meta name="robots" content="index,follow"><script src="i18n.js"></script><link rel="stylesheet" href="style.css"></head>
+<html lang="kk"><head><title>Плейлист — Фольклорлық архив</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясының Дәстүрлі музыкалық өнер кафедрасының фольклорлық архиві: қазақтың халық әндері мен күйлерінің аудиожазбалары."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@600;700&display=swap&subset=cyrillic-ext" rel="stylesheet"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c8c'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23c9a24a'/%3E%3Cpath d='M16 11l4.5 5-4.5 5-4.5-5z' fill='%239a3a24'/%3E%3C/svg%3E"><meta name="theme-color" content="#0f5c8c"><meta property="og:type" content="website"><meta property="og:locale" content="kk_KZ"><meta property="og:title" content="Плейлист — Фольклорлық архив"><meta property="og:description" content="Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясының Дәстүрлі музыкалық өнер кафедрасының фольклорлық архиві: қазақтың халық әндері мен күйлерінің аудиожазбалары."><meta property="og:image" content="https://kaznaifolkarchive.com/images/logo.jpeg"><script>var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script><link rel="canonical" href="https://kaznaifolkarchive.com/playlist.html"><meta property="og:url" content="https://kaznaifolkarchive.com/playlist.html"><meta name="twitter:card" content="summary"><meta name="robots" content="index,follow"><script src="i18n.js"></script><script src="fx.js"></script><link rel="stylesheet" href="style.css"></head>
 <body>
 <nav><div class="wrap">
 <a class="brand" href="https://kaznai.kz"><span class="logo"><img src="images/logo.jpeg" alt="" onerror="this.parentNode.remove()"></span><span data-i18n-html="brand">Темірбек Жүргенов<br>атындағы Қазақ ұлттық өнер академиясы</span></a>
@@ -52,21 +52,32 @@ function show(f){if(f)F=f;
 const $=id=>document.getElementById(id),au=new Audio(),bar=$("bar"),rg=$("rg"),bt=$("bt"),bi=$("bi"),tc=$("tc"),td=$("td");
 const ic='<svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',dlI='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const T=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
-const pl=()=>au.play().catch(()=>{}),idx=()=>view.findIndex(t=>t.file===cur);
-function sync(){const p=!au.paused;bar.classList.toggle("playing",p);list.querySelectorAll(".track").forEach(r=>r.classList.toggle("playing",p&&r.dataset.f===cur))}
+const pl=()=>{initAudio();if(ac&&ac.state==="suspended")ac.resume().catch(()=>{});return au.play().catch(()=>{})},idx=()=>view.findIndex(t=>t.file===cur);
+function sync(){const p=!au.paused;if(MS)MS.playbackState=p?"playing":"paused";bar.classList.toggle("playing",p);list.querySelectorAll(".track").forEach(r=>r.classList.toggle("playing",p&&r.dataset.f===cur))}
 function load(i){const t=view[i];if(!t)return;cur=t.file;au.src="audio/"+t.file;pl();bar.hidden=false;document.body.classList.add("has-bar");
-  bt.textContent=t.title;bi.textContent=[t.performer,t.region,t.year].filter(Boolean).join(", ");
+  msMeta(t);bt.textContent=t.title;bi.textContent=[t.performer,t.region,t.year].filter(Boolean).join(", ");
   list.querySelectorAll(".track").forEach(r=>r.style.removeProperty("--p"));tick();draw(0)}
 function go(i){view[i]&&view[i].file===cur?(au.paused?pl():au.pause()):load(i)}
-function tick(){const p=au.duration?au.currentTime/au.duration*100:0;rg.value=p*10;st.style.setProperty("--p",p+"%");tc.textContent=T(au.currentTime);td.textContent=T(au.duration);
+function tick(){if(MS&&MS.setPositionState&&au.duration>0&&isFinite(au.duration))try{MS.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.min(au.currentTime,au.duration)})}catch(e){}
+  const p=au.duration?au.currentTime/au.duration*100:0;rg.value=p*10;st.style.setProperty("--p",p+"%");tc.textContent=T(au.currentTime);td.textContent=T(au.duration);
   const r=[...list.children].find(x=>x.dataset.f===cur);if(r)r.style.setProperty("--p",p+"%")}
 au.ontimeupdate=au.onloadedmetadata=tick;
-au.onplay=()=>{sync();amp=RM?0:6;wake()};au.onpause=()=>{sync();wake()};
+au.onplay=()=>{sync();ampA=ampB=RM?0:6;wake()};au.onpause=()=>{sync();wake()};
 au.onended=()=>view.length>1?load((idx()+1)%view.length):sync();
 rg.oninput=()=>{if(au.duration)au.currentTime=rg.value/1000*au.duration};
 $("pp").onclick=()=>{if(cur!==-1)au.paused?pl():au.pause()};
 $("nx").onclick=()=>load((idx()+1)%view.length);
 $("pv").onclick=()=>load((idx()-1+view.length)%view.length);
+/* құлып экраны / bluetooth / құлақшын түймелері (Media Session API) */
+const MS="mediaSession" in navigator?navigator.mediaSession:null;
+function msMeta(t){if(!MS||typeof MediaMetadata==="undefined")return;
+  MS.metadata=new MediaMetadata({title:t.title,artist:t.performer||"",album:tr("arch"),artwork:[{src:"images/logo.jpeg",sizes:"512x512",type:"image/jpeg"}]})}
+if(MS){const h=(a,f)=>{try{MS.setActionHandler(a,f)}catch(e){}};
+  h("play",pl);h("pause",()=>au.pause());
+  h("previoustrack",()=>$("pv").click());h("nexttrack",()=>$("nx").click());
+  h("seekbackward",d=>{au.currentTime=Math.max(0,au.currentTime-(d.seekOffset||10))});
+  h("seekforward",d=>{au.currentTime=Math.min(au.duration||1e9,au.currentTime+(d.seekOffset||10))});
+  h("seekto",d=>{au.currentTime=d.seekTime})}
 $("q").oninput=e=>{q=e.target.value;show()};
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
@@ -76,11 +87,20 @@ document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
 const CAS='<svg class="cas" viewBox="0 0 64 44" aria-hidden="true"><rect class="bd" x="2" y="2" width="60" height="40" rx="5"/><rect x="9" y="7" width="46" height="14" rx="2" class="lb"/><path d="M26 14l6-4 6 4-6 4z" class="dm"/><rect class="wn" x="12" y="25" width="40" height="13" rx="6.5"/><g transform="translate(22 32)"><g class="reel"><circle r="5.2" class="rc"/><path d="M0-3.4V0M0 0 2.9 1.7M0 0-2.9 1.7"/></g></g><g transform="translate(42 32)"><g class="reel"><circle r="5.2" class="rc"/><path d="M0-3.4V0M0 0 2.9 1.7M0 0-2.9 1.7"/></g></g></svg>';
 /* домбыра ішегі: ойнағанда діріл қағады */
 const st=$("st"),sv=[...st.querySelectorAll("svg")],RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let amp=0,raf=0;
+let ampA=0,ampB=0,raf=0;
 function draw(t){const w=st.clientWidth||1;let a="M0,9",b="M0,17";
-  for(let x=0;x<=w;x+=6){const e=Math.sin(Math.PI*x/w)*amp;a+="L"+x+","+(9+e*Math.sin(x/11+t/55)).toFixed(1);b+="L"+x+","+(17+e*Math.sin(x/9+t/48+1)).toFixed(1)}
+  for(let x=0;x<=w;x+=6){a+="L"+x+","+(9+Math.sin(Math.PI*x/w)*ampA*Math.sin(x/11+t/55)).toFixed(1);b+="L"+x+","+(17+Math.sin(Math.PI*x/w)*ampB*Math.sin(x/9+t/48+1)).toFixed(1)}
   sv.forEach(s=>{s.setAttribute("viewBox","0 0 "+w+" 26");s.children[0].setAttribute("d",a);s.children[1].setAttribute("d",b)})}
-function loop(t){const on=!au.paused&&!RM;amp+=((on?2.4:0)-amp)*.07;draw(t);raf=(on||amp>.05)?requestAnimationFrame(loop):0}
+/* нақты дыбыс: Web Audio анализаторы. Төмен жиілік — 1-ші ішек, жоғары жиілік — 2-ші ішек.
+   iOS-та өшірулі: онда Web Audio экран құлыпталғанда дыбысты тоқтатып жібереді, сондықтан ішектер бұрынғыша имитациямен дірілдейді. */
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let ac,an,fd;
+function initAudio(){if(ac||RM||IOS)return;
+  try{const C=window.AudioContext||window.webkitAudioContext;ac=new C();const s=ac.createMediaElementSource(au);an=ac.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.7;s.connect(an);an.connect(ac.destination);fd=new Uint8Array(an.frequencyBinCount)}catch(e){an=null}}
+function levels(){an.getByteFrequencyData(fd);let a=0,b=0,i;for(i=1;i<9;i++)a+=fd[i];for(i=9;i<48;i++)b+=fd[i];return[a/8/255,b/39/255]}
+function loop(t){const on=!au.paused&&!RM;let ta=on?2.4:0,tb=ta;
+  if(on&&an&&ac.state==="running"){const l=levels();ta=Math.min(7,.4+l[0]*10);tb=Math.min(7,.4+l[1]*15)}
+  ampA+=(ta-ampA)*.3;ampB+=(tb-ampB)*.3;draw(t);raf=(on||ampA>.05||ampB>.05)?requestAnimationFrame(loop):0}
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 addEventListener("resize",()=>draw(0));
 /* жазба ақпараты: #001 сілтемесі арқылы ашылады */

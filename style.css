@@ -275,3 +275,26 @@ nav li a{font-size:.95rem}
 nav li a[aria-current] .dombra{animation:none}
 .hero::before{right:-10%;width:60vw}
 }
+
+/* ===== v4: анимация және беттер арасындағы ауысу ===== */
+/* беттер арасында жұмсақ ауысу (View Transitions): Chrome/Edge 126+, Safari 18.2+; қолдамаған браузерде жай ауысады */
+@view-transition{navigation:auto}
+nav{view-transition-name:nav}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+/* секциялар айналдырғанда көрінеді (fx.js html-ге .js классын қосады) */
+.js .row,.js .points li,.js .slot{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .row.in,.js .points li.in,.js .slot.in{opacity:1;transform:none}
+.js .points li:nth-child(2){transition-delay:.1s}
+.js .points li:nth-child(3){transition-delay:.2s}
+.js .slot:nth-child(2){transition-delay:.1s}
+.js .slot:nth-child(3){transition-delay:.2s}
+
+/* hero ромбы: жайлап кіреді де, баяу айналады */
+.hero::before{animation:ornIn 1.8s .2s cubic-bezier(.2,.7,.2,1) both,ornSpin 160s linear infinite}
+@keyframes ornIn{from{opacity:0;scale:.7}}
+@keyframes ornSpin{to{rotate:360deg}}
+
+/* плейлист: жазбалар кезекпен шығады */
+.track{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.track:nth-child(2){animation-delay:.05s}.track:nth-child(3){animation-delay:.1s}.track:nth-child(4){animation-delay:.15s}.track:nth-child(5){animation-delay:.2s}.track:nth-child(n+6){animation-delay:.25s}
