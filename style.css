@@ -259,3 +259,19 @@ nav ul{align-items:center}
 .track:hover{background:linear-gradient(90deg,transparent,var(--tint))}
 @media(max-width:820px){.hero::before{opacity:.12;width:70vw;right:-20%}}
 @media(max-width:560px){nav ul{gap:.9rem}.brand{font-size:.78rem}}
+
+/* ===== v3: телефон түзетулері, үлкенірек тамға ===== */
+html,body{overflow-x:clip}
+.hero{overflow:clip}
+nav li a{white-space:nowrap}
+.slogo{width:120px;height:120px}
+@media(max-width:820px){.slogo{width:84px;height:84px}}
+@media(max-width:560px){
+nav .wrap{justify-content:flex-start;gap:.5rem 1rem}
+.brand{flex:1 1 100%}
+nav ul{flex:1 1 100%;justify-content:space-between;gap:.5rem}
+nav li a{font-size:.95rem}
+.lang button{padding:.4rem .5rem;font-size:.7rem}
+nav li a[aria-current] .dombra{animation:none}
+.hero::before{right:-10%;width:60vw}
+}
