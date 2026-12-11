@@ -16,17 +16,14 @@
 <div id="list"></div>
 </main>
 <dialog id="dt"><form method="dialog"><button class="x" aria-label="Жабу">&times;</button></form><h2 id="dh"></h2><dl class="meta" id="dm"></dl><div class="dacts"><button class="btn" id="dpl"><span data-i18n="listen">Тыңдау</span></button><button class="btn" id="dcp"><span data-i18n="copy">Сілтемені көшіру</span></button></div></dialog>
-<div id="bar" hidden><div class="bar-in wrap"><div class="ctl"><button class="sm" id="pv" aria-label="Алдыңғы"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pl" id="pp" aria-label="Ойнату"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="sm" id="nx" aria-label="Келесі"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button></div><div class="now"><span class="cov" id="bc"></span><div class="nt"><strong id="bt"></strong><span id="bi"></span></div></div><div class="seek"><span id="tc">0:00</span><div class="st" id="st"><svg class="sb" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><svg class="sg" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><input id="rg" type="range" min="0" max="1000" value="0" aria-label="Жылжыту"></div><span id="td">0:00</span></div></div></div>
+<div id="bar" hidden><div class="bar-in wrap"><div class="ctl"><button class="sm" id="pv" aria-label="Алдыңғы"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pl" id="pp" aria-label="Ойнату"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="sm" id="nx" aria-label="Келесі"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button><button class="sm" id="ex" aria-label="Толық экран"><svg viewBox="0 0 24 24"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="now"><span class="cov" id="bc"></span><div class="nt"><strong id="bt"></strong><span id="bi"></span></div></div><div class="seek"><span id="tc">0:00</span><div class="st" id="st"><svg class="sb" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><svg class="sg" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><input id="rg" type="range" min="0" max="1000" value="0" aria-label="Жылжыту"></div><span id="td">0:00</span></div></div></div>
+<div id="fp" hidden role="dialog" aria-label="Плеер"><button class="x" id="fx" aria-label="Жабу">&times;</button><div class="fpm"><span class="cov" id="fc"></span><h2 id="ft"></h2><p id="fi"></p><div class="fseek"><span id="fa">0:00</span><input id="fr" type="range" min="0" max="1000" value="0" aria-label="Жылжыту"><span id="fd">0:00</span></div><div class="fctl"><button class="sm" id="fv" aria-label="Алдыңғы"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pl" id="fpp" aria-label="Ойнату"></button><button class="sm" id="fn" aria-label="Келесі"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button></div></div></div>
 <script>
 /* Қосымша өрістер (міндетті емес): collector:"Жинаушы", lang:"Тілі", note:"Ескертпе". Олар жазбаның ақпарат терезесінде көрінеді. */
-/* Жаңа жазба қосу: аудиофайлды audio папкасына салып, төмендегі тізімге жол қосыңыз.
+/* Жазбалар tracks.json файлында тұр: аудиофайлды audio папкасына салып, tracks.json ішіне жол қосыңыз.
    type: "Ән" немесе "Күй". Бос қалдырған өрісті (мысалы year:"") сайт көрсетпейді.
    Нөмірі (№ 001, 002...) тізімдегі орнына қарай өзі қойылады. */
-const tracks=[
-{title:"Жазба атауы 1",performer:"Орындаушы",region:"Өңір",year:"Жылы",type:"Ән",file:"audio1.mp3"},
-{title:"Жазба атауы 2",performer:"Орындаушы",region:"Өңір",year:"Жылы",type:"Күй",file:"audio2.mp3"},
-{title:"Жазба атауы 3",performer:"Орындаушы",region:"Өңір",year:"Жылы",type:"Ән",file:"audio3.mp3"}
-];
+let tracks=[];
 const list=document.getElementById("list");
 let F="all",q="",RG="",YR="",cur=-1,view=[];
 function show(f){if(f)F=f;
@@ -53,13 +50,13 @@ const $=id=>document.getElementById(id),au=new Audio(),bar=$("bar"),rg=$("rg"),b
 const ic='<svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',dlI='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const T=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
 const pl=()=>{initAudio();if(ac&&ac.state==="suspended")ac.resume().catch(()=>{});return au.play().catch(()=>{})},idx=()=>view.findIndex(t=>t.file===cur);
-function sync(){const p=!au.paused;if(MS)MS.playbackState=p?"playing":"paused";bar.classList.toggle("playing",p);list.querySelectorAll(".track").forEach(r=>r.classList.toggle("playing",p&&r.dataset.f===cur))}
+function sync(){const p=!au.paused;if(MS)MS.playbackState=p?"playing":"paused";$("fp").classList.toggle("playing",p);bar.classList.toggle("playing",p);list.querySelectorAll(".track").forEach(r=>r.classList.toggle("playing",p&&r.dataset.f===cur))}
 function load(i){const t=view[i];if(!t)return;cur=t.file;au.src="audio/"+t.file;pl();bar.hidden=false;document.body.classList.add("has-bar");
-  msMeta(t);$("bc").innerHTML=cov(t.title+t.file);bt.textContent=t.title;bi.textContent=[t.performer,t.region,t.year].filter(Boolean).join(", ");
+  msMeta(t);$("bc").innerHTML=$("fc").innerHTML=cov(t.title+t.file);$("ft").textContent=t.title;$("fi").textContent=[t.performer,t.region,t.year].filter(Boolean).join(", ");bt.textContent=t.title;bi.textContent=[t.performer,t.region,t.year].filter(Boolean).join(", ");
   list.querySelectorAll(".track").forEach(r=>r.style.removeProperty("--p"));tick();draw(0)}
 function go(i){view[i]&&view[i].file===cur?(au.paused?pl():au.pause()):load(i)}
 function tick(){if(MS&&MS.setPositionState&&au.duration>0&&isFinite(au.duration))try{MS.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.min(au.currentTime,au.duration)})}catch(e){}
-  const p=au.duration?au.currentTime/au.duration*100:0;rg.value=p*10;st.style.setProperty("--p",p+"%");tc.textContent=T(au.currentTime);td.textContent=T(au.duration);
+  const p=au.duration?au.currentTime/au.duration*100:0;rg.value=p*10;st.style.setProperty("--p",p+"%");tc.textContent=T(au.currentTime);td.textContent=T(au.duration);$("fr").value=p*10;$("fa").textContent=tc.textContent;$("fd").textContent=td.textContent;
   const r=[...list.children].find(x=>x.dataset.f===cur);if(r)r.style.setProperty("--p",p+"%")}
 au.ontimeupdate=au.onloadedmetadata=tick;
 au.onplay=()=>{sync();ampA=ampB=RM?0:6;wake()};au.onpause=()=>{sync();wake()};
@@ -109,9 +106,17 @@ function initAudio(){if(ac||RM||IOS||SAF)return;
 function levels(){an.getByteFrequencyData(fd);let a=0,b=0,i;for(i=1;i<9;i++)a+=fd[i];for(i=9;i<48;i++)b+=fd[i];return[a/8/255,b/39/255]}
 function loop(t){const on=!au.paused&&!RM;let ta=on?2.4:0,tb=ta;
   if(on&&an&&ac.state==="running"){const l=levels();ta=Math.min(7,.4+l[0]*10);tb=Math.min(7,.4+l[1]*15)}
-  ampA+=(ta-ampA)*.3;ampB+=(tb-ampB)*.3;draw(t);raf=(on||ampA>.05||ampB>.05)?requestAnimationFrame(loop):0}
+  ampA+=(ta-ampA)*.3;ampB+=(tb-ampB)*.3;draw(t);if(!$("fp").hidden)$("fp").style.setProperty("--lv",Math.min(1,(ampA+ampB)/12).toFixed(2));raf=(on||ampA>.05||ampB>.05)?requestAnimationFrame(loop):0}
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 addEventListener("resize",()=>draw(0));
+/* толық экранды плеер */
+const fp=$("fp");$("fpp").innerHTML=ic;
+function fpo(){if(cur===-1)return;fp.hidden=false;document.body.style.overflow="hidden";wake()}
+function fpc(){fp.hidden=true;document.body.style.overflow=""}
+$("ex").onclick=fpo;document.querySelector(".now").onclick=fpo;$("fx").onclick=fpc;
+$("fpp").onclick=()=>$("pp").click();$("fv").onclick=()=>$("pv").click();$("fn").onclick=()=>$("nx").click();
+$("fr").oninput=()=>{if(au.duration)au.currentTime=$("fr").value/1000*au.duration};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!fp.hidden)fpc()});
 /* жазба ақпараты: #001 сілтемесі арқылы ашылады */
 const dt=$("dt");
 function openHash(){const m=location.hash.match(/^#(\d{3})$/),t=m&&tracks[+m[1]-1];if(!t){if(dt.open)dt.close();return}
@@ -129,7 +134,7 @@ $("dcp").onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(locat
 addEventListener("keydown",e=>{const n=e.target.tagName;if(e.ctrlKey||e.metaKey||e.altKey||dt.open||cur===-1||/INPUT|SELECT|TEXTAREA/.test(n))return;
   if(e.code==="Space"&&n!=="BUTTON"&&n!=="A"){e.preventDefault();au.paused?pl():au.pause()}
   else if(e.key==="ArrowRight")au.currentTime+=5;else if(e.key==="ArrowLeft")au.currentTime-=5});
-addEventListener("langchange",()=>{show();if(dt.open)openHash()});show("all");openHash();
+addEventListener("langchange",()=>{show();if(dt.open)openHash()});fetch("tracks.json").then(r=>r.json()).then(j=>{tracks=j;show("all");openHash()}).catch(()=>{list.innerHTML='<p class="empty">tracks.json</p>'});
 </script>
 <footer><div class="wrap"><strong><span data-i18n="arch">Фольклорлық архив</span></strong><span><span data-i18n="acad">Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясы</span></span><a href="https://kaznai.kz">kaznai.kz</a></div></footer>
 <script>var tg=document.getElementById("tg"),rt=document.documentElement;function mk(){tg.setAttribute("aria-pressed",rt.dataset.theme==="dark")}mk();tg.onclick=function(){var t=rt.dataset.theme==="dark"?"light":"dark";function ap(){rt.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}mk()}

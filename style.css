@@ -375,3 +375,41 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .track.playing .cov svg,#bar.playing .cov svg{animation:spin 9s linear infinite}
 .track.playing .cov{box-shadow:0 0 0 2px var(--gold),0 0 0 6px rgba(201,162,74,.25),0 0 22px rgba(201,162,74,.5);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 2px var(--gold),0 0 0 11px rgba(201,162,74,0),0 0 26px rgba(201,162,74,.6)}}
+
+/* "Жоба туралы" үстіндегі артық ішек сызығы жасырылды (басқа бөлімдердегілер қалды) */
+#about>.str.top{display:none}
+
+/* ===== v7: ашылу экраны, толық экранды плеер, карточка еңкеюі ===== */
+html.pre::before{content:"";position:fixed;inset:0;z-index:998;background:var(--bg)}
+.pre{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:var(--bg);pointer-events:none}
+.pre svg{width:min(46vw,200px);fill:none;stroke:var(--gold);stroke-width:2}
+.pre path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.4,0,.2,1) forwards}
+.pre path:nth-child(2){animation-delay:.2s}.pre path:nth-child(3){animation-delay:.4s}
+.pre .c{fill:var(--kilim);stroke:none;stroke-dasharray:none;stroke-dashoffset:0;opacity:0;animation:fade .6s .9s forwards}
+html.pre-out::before,html.pre-out .pre{opacity:0;transition:opacity .6s}
+html.pre:not(.pre-out) .w>span,html.pre:not(.pre-out) .orn,html.pre:not(.pre-out) .orn path,html.pre:not(.pre-out) .orn .c{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.pre path{stroke-dashoffset:0}.pre .c{opacity:1}}
+
+#fp{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1.5rem;color:#fff;background:radial-gradient(70% 60% at 50% 28%,rgba(29,127,184,.38),transparent),#08243b;animation:fpin .45s cubic-bezier(.2,.7,.2,1)}
+#fp[hidden]{display:none}
+@keyframes fpin{from{opacity:0;transform:translateY(40px)}}
+.fpm{width:min(440px,100%);text-align:center}
+#fp .cov{width:min(64vw,260px);height:min(64vw,260px);margin:0 auto 1.6rem;box-shadow:0 0 0 3px var(--gold),0 0 calc(30px + var(--lv,0)*90px) rgba(201,162,74,calc(.3 + var(--lv,0)*.6));transition:box-shadow .12s}
+#fp .cov::after{width:34px;height:34px;background:#08243b}
+#fp.playing .cov svg{animation:spin 14s linear infinite}
+#fp h2{font-size:1.7rem;margin-bottom:.3rem}
+#fp p{color:#b9cfe0;margin-bottom:1.6rem}
+.fseek{display:flex;gap:.8rem;align-items:center;font-size:.85rem;color:#cfe0ee;font-variant-numeric:tabular-nums}
+.fseek input{flex:1;accent-color:var(--gold)}
+.fctl{display:flex;justify-content:center;align-items:center;gap:1.4rem;margin-top:1.4rem}
+#fp .pl{width:68px;height:68px;background:var(--gold);color:#08243b;box-shadow:0 0 0 3px #08243b,0 0 0 5px #fff6}
+#fp .pl svg{width:30px;height:30px}
+#fp .sm{width:48px;height:48px}#fp .sm svg{width:26px;height:26px}
+#fp .x{color:#fff;right:1rem;top:1rem}
+.now{cursor:pointer}
+
+.points li{position:relative;overflow:hidden;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.js .points li.in{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.points li.tilt{transition:transform .12s ease-out!important;transition-delay:0s!important}
+.points li::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(201,162,74,.25),transparent 60%)}
+.points li:hover::after{opacity:1}

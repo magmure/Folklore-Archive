@@ -2,6 +2,7 @@
 (function(){
 var D=document,R=D.documentElement,RM=matchMedia("(prefers-reduced-motion:reduce)").matches,HV=matchMedia("(hover:hover)").matches;
 if(!RM&&"IntersectionObserver" in window)R.classList.add("js");
+var PRE=false;try{PRE=!RM&&!sessionStorage.getItem("pre")}catch(e){}if(PRE)R.classList.add("pre");
 function words(){var s=D.querySelector(".hero h1 span");if(!s||RM)return;var w=s.textContent.trim().split(/\s+/);s.textContent="";
   w.forEach(function(t,i){var a=D.createElement("span"),b=D.createElement("span");a.className="w";b.style.setProperty("--i",i);b.textContent=t;a.append(b);s.append(a);if(i<w.length-1)s.append(" ")})}
 /* домбыра ішектері: тышқан өткенде/басқанда дірілдеп, Karplus-Strong синтезімен дыбыс шығады */
@@ -33,6 +34,9 @@ function strings(){var c=D.querySelector(".hstr");if(!c)return;var x=c.getContex
 D.addEventListener("DOMContentLoaded",function(){
   if(R.classList.contains("js")){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
     D.querySelectorAll(".row,.points li,.slot,.tl,.tl li").forEach(function(e){io.observe(e)})}
+  if(PRE){try{sessionStorage.setItem("pre","1")}catch(e){}var pe=D.createElement("div");pe.className="pre";
+    pe.innerHTML='<svg viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M100 4 196 100 100 196 4 100Z"/><path pathLength="1" d="M100 36 164 100 100 164 36 100Z"/><path pathLength="1" d="M100 68 132 100 100 132 68 100Z"/><path class="c" d="M100 88 112 100 100 112 88 100Z"/></svg>';D.body.append(pe);
+    setTimeout(function(){R.classList.add("pre-out");setTimeout(function(){pe.remove();R.classList.remove("pre","pre-out")},650)},1700)}
   words();addEventListener("langchange",words);strings();
   /* параллакс (тышқан) */
   var h=D.querySelector(".hero");if(h&&HV&&!RM){var tx=0,ty=0,cx=0,cy=0,rf=0,st=function(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;h.style.setProperty("--px",cx.toFixed(3));h.style.setProperty("--py",cy.toFixed(3));rf=Math.abs(tx-cx)+Math.abs(ty-cy)>.002?requestAnimationFrame(st):0};
@@ -42,6 +46,10 @@ D.addEventListener("DOMContentLoaded",function(){
   var sp=D.createElement("div"),pr=0;sp.className="sp";D.body.append(sp);
   function up(){pr=0;var m=R.scrollHeight-innerHeight;sp.style.width=(m>0?scrollY/m*100:0)+"%"}
   addEventListener("scroll",function(){if(!pr)pr=requestAnimationFrame(up)},{passive:true});up();
+  /* карточкалар еңкейеді */
+  if(HV&&!RM)D.querySelectorAll(".points li").forEach(function(l){l.addEventListener("pointermove",function(e){var r=l.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;l.classList.add("tilt");
+    l.style.setProperty("--ry",((x-.5)*12).toFixed(1)+"deg");l.style.setProperty("--rx",((.5-y)*10).toFixed(1)+"deg");l.style.setProperty("--mx",x*100+"%");l.style.setProperty("--my",y*100+"%")});
+    l.addEventListener("pointerleave",function(){l.classList.remove("tilt");l.style.setProperty("--rx","0deg");l.style.setProperty("--ry","0deg")})});
   /* галерея карусель түймелері */
   var g=D.querySelector(".gallery");D.querySelectorAll(".cnav button").forEach(function(b){b.onclick=function(){g.scrollBy({left:b.dataset.d*g.clientWidth*.8,behavior:RM?"auto":"smooth"})}})});
 /* ripple */
