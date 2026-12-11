@@ -21,7 +21,9 @@ function mk(host,pos){var f=NOTES[idx++%NOTES.length];
     (function f(n){var t=n-t0,A=7*Math.exp(-t/450);draw(A,t);if(A>.15)raf=requestAnimationFrame(f);else draw(0,0)})(t0)}
   draw(0,0);addEventListener("resize",function(){draw(0,0)});s.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")pluck(true,false)});s.addEventListener("pointerdown",function(){pluck(true,true)});
   new IntersectionObserver(function(en,o){if(en[0].isIntersecting){pluck(false);o.disconnect()}},{threshold:1}).observe(s)}
-document.querySelectorAll(".row").forEach(function(r){mk(r,"top")});
-var f=document.querySelector("footer");if(f)mk(f,"top");
+/* ішек тек бастапқы және соңғы жерде: басты бетте — баннерден кейін және футерде, плейлистте — тек тақырыптан кейін */
+var r=document.querySelector(".row"),f=document.querySelector("footer");
+if(r)mk(r,"top");
+if(f){if(r)mk(f,"top");else f.style.borderTop="1px solid var(--line)"}
 var h=document.querySelector(".page-head");if(h)mk(h,"bottom");
 })();
