@@ -367,3 +367,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @keyframes rip{to{scale:1;opacity:0}}
 .sp{position:fixed;left:0;top:0;height:3px;width:0;z-index:60;pointer-events:none;background:linear-gradient(90deg,transparent,var(--gold))}
 .sp::after{content:"";position:absolute;right:-5px;top:-3px;width:9px;height:9px;background:var(--kilim);border:1.5px solid var(--gold);transform:rotate(45deg)}
+
+/* ===== v6: бір анимациялы медальон (кассета мен төртбұрыш мұқаба орнына) ===== */
+.cov{position:relative;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 6px 16px -6px rgba(10,40,70,.5)}
+.cov::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;translate:-50% -50%;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--gold)}
+#bar .cov::after{background:#0a3a5c}
+.track.playing .cov svg,#bar.playing .cov svg{animation:spin 9s linear infinite}
+.track.playing .cov{box-shadow:0 0 0 2px var(--gold),0 0 0 6px rgba(201,162,74,.25),0 0 22px rgba(201,162,74,.5);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 2px var(--gold),0 0 0 11px rgba(201,162,74,0),0 0 26px rgba(201,162,74,.6)}}
