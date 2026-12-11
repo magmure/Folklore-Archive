@@ -16,7 +16,7 @@
 <div id="list"></div>
 </main>
 <dialog id="dt"><form method="dialog"><button class="x" aria-label="Жабу">&times;</button></form><h2 id="dh"></h2><dl class="meta" id="dm"></dl><div class="dacts"><button class="btn" id="dpl"><span data-i18n="listen">Тыңдау</span></button><button class="btn" id="dcp"><span data-i18n="copy">Сілтемені көшіру</span></button></div></dialog>
-<div id="bar" hidden><div class="bar-in wrap"><div class="ctl"><button class="sm" id="pv" aria-label="Алдыңғы"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pl" id="pp" aria-label="Ойнату"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="sm" id="nx" aria-label="Келесі"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button></div><div class="now"><strong id="bt"></strong><span id="bi"></span></div><div class="seek"><span id="tc">0:00</span><div class="st" id="st"><svg class="sb" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><svg class="sg" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><input id="rg" type="range" min="0" max="1000" value="0" aria-label="Жылжыту"></div><span id="td">0:00</span></div></div></div>
+<div id="bar" hidden><div class="bar-in wrap"><div class="ctl"><button class="sm" id="pv" aria-label="Алдыңғы"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pl" id="pp" aria-label="Ойнату"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="sm" id="nx" aria-label="Келесі"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button></div><div class="now"><span class="cov" id="bc"></span><div class="nt"><strong id="bt"></strong><span id="bi"></span></div></div><div class="seek"><span id="tc">0:00</span><div class="st" id="st"><svg class="sb" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><svg class="sg" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><input id="rg" type="range" min="0" max="1000" value="0" aria-label="Жылжыту"></div><span id="td">0:00</span></div></div></div>
 <script>
 /* Қосымша өрістер (міндетті емес): collector:"Жинаушы", lang:"Тілі", note:"Ескертпе". Олар жазбаның ақпарат терезесінде көрінеді. */
 /* Жаңа жазба қосу: аудиофайлды audio папкасына салып, төмендегі тізімге жол қосыңыз.
@@ -35,9 +35,9 @@ function show(f){if(f)F=f;
   if(!items.length){list.innerHTML='<p class="empty"></p>';list.firstChild.textContent=tr('empty');return}
   items.forEach(t=>{
     const d=document.createElement("article");d.className="track";
-    d.innerHTML='<span class="no"></span><div><h3></h3><p class="info"></p><svg class="tdom" viewBox="0 0 100 30" aria-hidden="true" focusable="false"><path class="d-body" d="M3 15C3 6 15 2 26 7c5 2 7 5 11 6.5v3C33 18 31 21 26 23 15 28 3 24 3 15Z"/><rect class="d-neck" x="36" y="13.4" width="54" height="3.2" rx="1.2"/><path class="d-head" d="M88 11.5h8a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-8z"/><circle class="d-hole" cx="15" cy="15" r="3.6"/><line class="d-str" x1="22" y1="14.3" x2="92" y2="14.3"/><line class="d-str d-str2" x1="22" y1="15.7" x2="92" y2="15.7"/></svg></div><div class="act"></div><i class="pr"></i>';
+    d.innerHTML='<span class="no"></span><div class="mid"><span class="cov"></span><div><h3></h3><p class="info"></p><svg class="tdom" viewBox="0 0 100 30" aria-hidden="true" focusable="false"><path class="d-body" d="M3 15C3 6 15 2 26 7c5 2 7 5 11 6.5v3C33 18 31 21 26 23 15 28 3 24 3 15Z"/><rect class="d-neck" x="36" y="13.4" width="54" height="3.2" rx="1.2"/><path class="d-head" d="M88 11.5h8a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-8z"/><circle class="d-hole" cx="15" cy="15" r="3.6"/><line class="d-str" x1="22" y1="14.3" x2="92" y2="14.3"/><line class="d-str d-str2" x1="22" y1="15.7" x2="92" y2="15.7"/></svg></div></div><div class="act"></div><i class="pr"></i>';
     const no=d.querySelector(".no");no.innerHTML=CAS;no.append("№ "+String(t.n).padStart(3,"0"));
-    d.querySelector("h3").textContent=t.title;
+    d.querySelector("h3").textContent=t.title;d.querySelector(".cov").innerHTML=cov(t.title+t.file);
     const info=d.querySelector(".info");
     const tag=document.createElement("span");tag.className="tag";tag.textContent=tr('type.'+t.type);
     info.append(tag,[t.performer,t.region,t.year].filter(Boolean).join(", "));
@@ -55,7 +55,7 @@ const T=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,
 const pl=()=>{initAudio();if(ac&&ac.state==="suspended")ac.resume().catch(()=>{});return au.play().catch(()=>{})},idx=()=>view.findIndex(t=>t.file===cur);
 function sync(){const p=!au.paused;if(MS)MS.playbackState=p?"playing":"paused";bar.classList.toggle("playing",p);list.querySelectorAll(".track").forEach(r=>r.classList.toggle("playing",p&&r.dataset.f===cur))}
 function load(i){const t=view[i];if(!t)return;cur=t.file;au.src="audio/"+t.file;pl();bar.hidden=false;document.body.classList.add("has-bar");
-  msMeta(t);bt.textContent=t.title;bi.textContent=[t.performer,t.region,t.year].filter(Boolean).join(", ");
+  msMeta(t);$("bc").innerHTML=cov(t.title+t.file);bt.textContent=t.title;bi.textContent=[t.performer,t.region,t.year].filter(Boolean).join(", ");
   list.querySelectorAll(".track").forEach(r=>r.style.removeProperty("--p"));tick();draw(0)}
 function go(i){view[i]&&view[i].file===cur?(au.paused?pl():au.pause()):load(i)}
 function tick(){if(MS&&MS.setPositionState&&au.duration>0&&isFinite(au.duration))try{MS.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.min(au.currentTime,au.duration)})}catch(e){}
@@ -83,6 +83,14 @@ document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   show(b.dataset.f);
 });
+/* әр жазбаға атауынан есептелетін бірегей өрнек-мұқаба */
+function cov(s){var h=2166136261,i,x,y,k,a,b,c,o="",q=[];for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+  var r=function(){h+=1831565813;var t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  var bg=["#0f5c8c","#0a3a5c","#9a3a24"][r()*3|0];for(i=0;i<16;i++)q.push(r()*6|0);
+  for(y=0;y<8;y++)for(x=0;x<8;x++){k=q[Math.min(y,7-y)*4+Math.min(x,7-x)];a=x*10+5;b=y*10+5;c=["#c9a24a","#f3e6c4"][k&1];
+    var d="M"+a+" "+(b-4.5)+"l4.5 4.5-4.5 4.5-4.5-4.5z";
+    o+=k==1?'<path fill="'+c+'" d="'+d+'"/>':k==2?'<path fill="none" stroke="'+c+'" stroke-width="1.2" d="'+d+'"/>':k==3?'<circle cx="'+a+'" cy="'+b+'" r="2" fill="'+c+'"/>':k==4?'<path stroke="'+c+'" stroke-width="1.3" d="M'+(a-4)+" "+b+"h8M"+a+" "+(b-4)+'v8"/>':k==5?'<path fill="'+c+'" d="M'+a+" "+(b-2.2)+'l2.2 2.2-2.2 2.2-2.2-2.2z"/>':""}
+  return'<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="'+bg+'"/>'+o+'</svg>'}
 /* кассета: ән ойнағанда катушкалары айналады */
 const CAS='<svg class="cas" viewBox="0 0 64 44" aria-hidden="true"><rect class="bd" x="2" y="2" width="60" height="40" rx="5"/><rect x="9" y="7" width="46" height="14" rx="2" class="lb"/><path d="M26 14l6-4 6 4-6 4z" class="dm"/><rect class="wn" x="12" y="25" width="40" height="13" rx="6.5"/><g transform="translate(22 32)"><g class="reel"><circle r="5.2" class="rc"/><path d="M0-3.4V0M0 0 2.9 1.7M0 0-2.9 1.7"/></g></g><g transform="translate(42 32)"><g class="reel"><circle r="5.2" class="rc"/><path d="M0-3.4V0M0 0 2.9 1.7M0 0-2.9 1.7"/></g></g></svg>';
 /* домбыра ішегі: ойнағанда діріл қағады */
@@ -123,6 +131,11 @@ addEventListener("keydown",e=>{const n=e.target.tagName;if(e.ctrlKey||e.metaKey|
 addEventListener("langchange",()=>{show();if(dt.open)openHash()});show("all");openHash();
 </script>
 <footer><div class="wrap"><strong><span data-i18n="arch">Фольклорлық архив</span></strong><span><span data-i18n="acad">Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясы</span></span><a href="https://kaznai.kz">kaznai.kz</a></div></footer>
-<script>var tg=document.getElementById("tg"),rt=document.documentElement;function mk(){tg.setAttribute("aria-pressed",rt.dataset.theme==="dark")}mk();tg.onclick=function(){var t=rt.dataset.theme==="dark"?"light":"dark";rt.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}mk()}</script>
+<script>var tg=document.getElementById("tg"),rt=document.documentElement;function mk(){tg.setAttribute("aria-pressed",rt.dataset.theme==="dark")}mk();tg.onclick=function(){var t=rt.dataset.theme==="dark"?"light":"dark";function ap(){rt.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}mk()}
+if(!document.startViewTransition||matchMedia("(prefers-reduced-motion:reduce)").matches){ap();return}
+var r=tg.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+rt.classList.add("tt");var v=document.startViewTransition(ap);
+v.ready.then(function(){rt.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+R+"px at "+x+"px "+y+"px)"]},{duration:650,easing:"ease-in-out",pseudoElement:"::view-transition-new(root)"})});
+v.finished.finally(function(){rt.classList.remove("tt")})}</script>
 <script src="strings.js"></script>
 </body></html>
