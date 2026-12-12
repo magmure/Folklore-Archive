@@ -2,7 +2,7 @@
 (function(){
 var D=document,R=D.documentElement,RM=false,HV=matchMedia("(hover:hover)").matches;
 if(!RM&&"IntersectionObserver" in window)R.classList.add("js");
-var PRE=false;try{PRE=!RM&&!sessionStorage.getItem("pre")}catch(e){}if(PRE){R.classList.add("pre");try{history.scrollRestoration="manual"}catch(e){}}
+var PRE=false;try{PRE=!RM&&!sessionStorage.getItem("pre")}catch(e){}if(PRE){R.classList.add("pre");try{history.scrollRestoration="manual"}catch(e){}addEventListener("load",function(){scrollTo(0,0)});addEventListener("pageshow",function(){scrollTo(0,0)})}
 function words(){var s=D.querySelector(".hero h1 span");if(!s||RM)return;var w=s.textContent.trim().split(/\s+/);s.textContent="";
   w.forEach(function(t,i){var a=D.createElement("span"),b=D.createElement("span");a.className="w";b.style.setProperty("--i",i);b.textContent=t;a.append(b);s.append(a);if(i<w.length-1)s.append(" ")})}
 /* домбыра ішектері: тышқан өткенде/басқанда дірілдеп, Karplus-Strong синтезімен дыбыс шығады */
