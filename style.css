@@ -380,15 +380,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 #about>.str.top{display:none}
 
 /* ===== v7: ашылу экраны, толық экранды плеер, карточка еңкеюі ===== */
-html.pre::before{content:"";position:fixed;inset:0;z-index:998;background:var(--bg)}
-.pre{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:var(--bg);pointer-events:none}
-.pre svg{width:min(46vw,200px);fill:none;stroke:var(--gold);stroke-width:2}
-.pre path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.4,0,.2,1) forwards}
-.pre path:nth-child(2){animation-delay:.2s}.pre path:nth-child(3){animation-delay:.4s}
-.pre .c{fill:var(--kilim);stroke:none;stroke-dasharray:none;stroke-dashoffset:0;opacity:0;animation:fade .6s .9s forwards}
-html.pre-out::before,html.pre-out .pre{opacity:0;transition:opacity .6s}
-html.pre:not(.pre-out) .w>span,html.pre:not(.pre-out) .orn,html.pre:not(.pre-out) .orn path,html.pre:not(.pre-out) .orn .c{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.pre path{stroke-dashoffset:0}.pre .c{opacity:1}}
 
 #fp{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1.5rem;color:#fff;background:radial-gradient(70% 60% at 50% 28%,rgba(29,127,184,.38),transparent),#08243b;animation:fpin .45s cubic-bezier(.2,.7,.2,1)}
 #fp[hidden]{display:none}
@@ -418,7 +409,6 @@ html.pre:not(.pre-out) .w>span,html.pre:not(.pre-out) .orn,html.pre:not(.pre-out
 .hero{overflow-x:clip;overflow-y:visible}
 .hstr{left:0;width:100%;translate:none}
 .orn{right:0}
-html.pre,html.pre body{overflow:hidden;touch-action:none}
 
 /* карточка жарығы телефонда да көрінеді */
 .points li::after{opacity:var(--g,0)}
@@ -429,3 +419,19 @@ html.pre,html.pre body{overflow:hidden;touch-action:none}
 
 /* View Transitions жоқ браузерлерде тақырып жай ғана жұмсақ өзгереді */
 html.tf,html.tf *{transition:background-color .5s,color .5s,border-color .5s,fill .5s,stroke .5s!important}
+
+
+/* ===== v10: заставка: академия логотипі ===== */
+html.splash::before{content:"";position:fixed;inset:0;z-index:998;background:var(--bg)}
+.splash-el{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:var(--bg);touch-action:none}
+.sl{position:relative;width:min(38vw,150px);aspect-ratio:1}
+.sl svg{position:absolute;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 28px);fill:none;stroke:var(--gold);stroke-width:1.6;rotate:-90deg}
+.sl circle{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s .1s cubic-bezier(.4,0,.2,1) forwards}
+.sl img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;scale:.6;animation:slin .9s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.sl::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%) 130% 0/250% 100% no-repeat;animation:gl 1.1s 1.05s ease-out forwards}
+.sn{font:600 clamp(.95rem,3.6vw,1.2rem)/1.4 "Noto Serif",Georgia,serif;text-align:center;color:var(--ink);opacity:0;translate:0 10px;animation:snin .8s .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes slin{to{opacity:1;scale:1}}
+@keyframes gl{to{background-position:-30% 0}}
+@keyframes snin{to{opacity:1;translate:0 0}}
+html.splash-out::before,html.splash-out .splash-el{opacity:0;transition:opacity .5s}
+html.splash:not(.splash-out) .w>span,html.splash:not(.splash-out) .hero .lead,html.splash:not(.splash-out) .hero .btn,html.splash:not(.splash-out) .orn,html.splash:not(.splash-out) .orn path,html.splash:not(.splash-out) .orn .c{animation-play-state:paused}
