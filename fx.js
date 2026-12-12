@@ -42,7 +42,7 @@ D.addEventListener("DOMContentLoaded",function(){
     se.innerHTML='<div class="sl"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1"/></svg><img src="images/logo.jpeg" alt="" onerror="this.remove()"></div><div class="sn">'+(window.tr?tr("brand"):"")+'</div>';
     D.body.append(se);var bl=function(e){e.preventDefault()};addEventListener("wheel",bl,{passive:false});addEventListener("touchmove",bl,{passive:false});top0();
     setTimeout(function(){R.classList.add("splash-out");removeEventListener("wheel",bl);removeEventListener("touchmove",bl);
-      setTimeout(function(){se.remove();R.classList.remove("splash","splash-out");top0()},550)},1800)}
+      setTimeout(function(){se.remove();R.classList.remove("splash","splash-out");top0()},550)},3400)}
   words();addEventListener("langchange",words);strings();
   /* параллакс (тышқан) */
   var h=D.querySelector(".hero");if(h&&HV&&!RM){var tx=0,ty=0,cx=0,cy=0,rf=0,st=function(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;h.style.setProperty("--px",cx.toFixed(3));h.style.setProperty("--py",cy.toFixed(3));rf=Math.abs(tx-cx)+Math.abs(ty-cy)>.002?requestAnimationFrame(st):0};
