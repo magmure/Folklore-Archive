@@ -56,7 +56,7 @@
 </main>
 <footer><div class="wrap"><strong><span data-i18n="arch">Фольклорлық архив</span></strong><span><span data-i18n="acad">Темірбек Жүргенов атындағы Қазақ ұлттық өнер академиясы</span></span><a href="https://kaznai.kz">kaznai.kz</a></div></footer>
 <script>var tg=document.getElementById("tg"),rt=document.documentElement;function mk(){tg.setAttribute("aria-pressed",rt.dataset.theme==="dark")}mk();tg.onclick=function(){var t=rt.dataset.theme==="dark"?"light":"dark";function ap(){rt.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}mk()}
-if(!document.startViewTransition||matchMedia("(prefers-reduced-motion:reduce)").matches){ap();return}
+if(!document.startViewTransition){rt.classList.add("tf");ap();setTimeout(function(){rt.classList.remove("tf")},700);return}
 var r=tg.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
 rt.classList.add("tt");var v=document.startViewTransition(ap);
 v.ready.then(function(){rt.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+R+"px at "+x+"px "+y+"px)"]},{duration:650,easing:"ease-in-out",pseudoElement:"::view-transition-new(root)"})});
