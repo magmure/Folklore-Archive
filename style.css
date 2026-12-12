@@ -88,7 +88,7 @@ nav li a:hover .d-str2,nav li a:focus-visible .d-str2,.btn:hover .d-str2,.btn:fo
 
 @media(max-width:820px){.row{grid-template-columns:1fr;padding:2.2rem 0}.points{grid-template-columns:1fr}.track{grid-template-columns:3.6rem 1fr}.track audio{grid-column:1/-1}.meta{grid-template-columns:1fr}.meta dt{border-bottom:0;padding-bottom:0}}
 @media(max-width:560px){nav .wrap{justify-content:center}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* ===== Қосымша: безендіру және плеер ===== */
 .hero{position:relative;isolation:isolate}
@@ -412,4 +412,14 @@ html.pre:not(.pre-out) .w>span,html.pre:not(.pre-out) .orn,html.pre:not(.pre-out
 .js .points li.in{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .points li.tilt{transition:transform .12s ease-out!important;transition-delay:0s!important}
 .points li::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(201,162,74,.25),transparent 60%)}
+.points li:hover::after{opacity:1}
+
+/* ===== v8: көлденең асып кетуді тоқтату, ашылу кезінде айналдырмау ===== */
+.hero{overflow-x:clip;overflow-y:visible}
+.hstr{left:0;width:100%;translate:none}
+.orn{right:0}
+html.pre,html.pre body{overflow:hidden;touch-action:none}
+
+/* карточка жарығы телефонда да көрінеді */
+.points li::after{opacity:var(--g,0)}
 .points li:hover::after{opacity:1}

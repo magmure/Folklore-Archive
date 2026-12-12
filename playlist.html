@@ -81,17 +81,19 @@ document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
   show(b.dataset.f);
 });
 /* әр жазбаға атауынан есептелетін бірегей өрнек-мұқаба */
-function cov(s){var h=2166136261,i,x,y,k,a,b,c,o="",q=[];for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
-  var r=function(){h+=1831565813;var t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  var bg=["#0f5c8c","#0a3a5c","#9a3a24"][r()*3|0];for(i=0;i<16;i++)q.push(r()*6|0);
-  for(y=0;y<8;y++)for(x=0;x<8;x++){k=q[Math.min(y,7-y)*4+Math.min(x,7-x)];a=x*10+5;b=y*10+5;c=["#c9a24a","#f3e6c4"][k&1];
-    var d="M"+a+" "+(b-4.5)+"l4.5 4.5-4.5 4.5-4.5-4.5z";
-    o+=k==1?'<path fill="'+c+'" d="'+d+'"/>':k==2?'<path fill="none" stroke="'+c+'" stroke-width="1.2" d="'+d+'"/>':k==3?'<circle cx="'+a+'" cy="'+b+'" r="2" fill="'+c+'"/>':k==4?'<path stroke="'+c+'" stroke-width="1.3" d="M'+(a-4)+" "+b+"h8M"+a+" "+(b-4)+'v8"/>':k==5?'<path fill="'+c+'" d="M'+a+" "+(b-2.2)+'l2.2 2.2-2.2 2.2-2.2-2.2z"/>':""}
-  return'<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="'+bg+'"/>'+o+'</svg>'}
+function cov(s){var h=2166136261,i;for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+  var r=function(){h+=1831565813;var t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},
+  bg=["#0f5c8c","#0a3a5c","#9a3a24"][r()*3|0],G="#c9a24a",L="#f3e6c4",
+  M=function(k,c){return k==0?'<path fill="'+c+'" d="M0-4.5 3 0 0 4.5-3 0z"/>':k==1?'<path fill="none" stroke="'+c+'" stroke-width="1" d="M0-4.5 3 0 0 4.5-3 0z"/>':k==2?'<circle r="1.8" fill="'+c+'"/>':k==3?'<path stroke="'+c+'" stroke-width="1.2" d="M-3.5 0h7M0-3.5v7"/>':'<path fill="'+c+'" d="M0-5 1.6 0 0 5-1.6 0z"/>'},
+  ring=function(R,n,k,c,off){var t="",j;for(j=0;j<n;j++)t+='<g transform="rotate('+((j+off)*360/n).toFixed(1)+' 40 40) translate(40 '+(40-R)+')">'+M(k,c)+'</g>';return t},
+  n=[8,10,12][r()*3|0],k1=r()*5|0,k2=r()*5|0;
+  /* дөңгелек өрнек: сыртқы жиек + екі сақина, бос жер қалмайды */
+  return'<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="'+bg+'"/><circle cx="40" cy="40" r="38" fill="none" stroke="'+G+'" stroke-width="1.2"/><circle cx="40" cy="40" r="35" fill="none" stroke="'+L+'" stroke-width=".6" stroke-dasharray="1.5 2"/>'
+   +ring(27,n,k1,G,0)+ring(27,n,2,L,.5)+ring(16.5,n/2,k2,L,0)+'<circle cx="40" cy="40" r="22" fill="none" stroke="'+G+'" stroke-width=".6"/></svg>'}
 /* кассета: ән ойнағанда катушкалары айналады */
 const CAS='<svg class="cas" viewBox="0 0 64 44" aria-hidden="true"><rect class="bd" x="2" y="2" width="60" height="40" rx="5"/><rect x="9" y="7" width="46" height="14" rx="2" class="lb"/><path d="M26 14l6-4 6 4-6 4z" class="dm"/><rect class="wn" x="12" y="25" width="40" height="13" rx="6.5"/><g transform="translate(22 32)"><g class="reel"><circle r="5.2" class="rc"/><path d="M0-3.4V0M0 0 2.9 1.7M0 0-2.9 1.7"/></g></g><g transform="translate(42 32)"><g class="reel"><circle r="5.2" class="rc"/><path d="M0-3.4V0M0 0 2.9 1.7M0 0-2.9 1.7"/></g></g></svg>';
 /* домбыра ішегі: ойнағанда діріл қағады */
-const st=$("st"),sv=[...st.querySelectorAll("svg")],RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const st=$("st"),sv=[...st.querySelectorAll("svg")],RM=false;
 let ampA=0,ampB=0,raf=0;
 function draw(t){const w=st.clientWidth||1;let a="M0,9",b="M0,17";
   for(let x=0;x<=w;x+=6){a+="L"+x+","+(9+Math.sin(Math.PI*x/w)*ampA*Math.sin(x/11+t/55)).toFixed(1);b+="L"+x+","+(17+Math.sin(Math.PI*x/w)*ampB*Math.sin(x/9+t/48+1)).toFixed(1)}
