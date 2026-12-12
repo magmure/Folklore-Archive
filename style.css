@@ -435,3 +435,14 @@ html.splash::before{content:"";position:fixed;inset:0;z-index:998;background:var
 @keyframes snin{to{opacity:1;translate:0 0}}
 html.splash-out::before,html.splash-out .splash-el{opacity:0;transition:opacity .5s}
 html.splash:not(.splash-out) .w>span,html.splash:not(.splash-out) .hero .lead,html.splash:not(.splash-out) .hero .btn,html.splash:not(.splash-out) .orn,html.splash:not(.splash-out) .orn path,html.splash:not(.splash-out) .orn .c{animation-play-state:paused}
+
+/* ===== v11: домбыра белгілері: анимация transition-ға емес, keyframe-ке сүйенеді ===== */
+@keyframes grow{from{width:0;margin-right:0;opacity:0;transform:translateX(-8px) rotate(-20deg)}}
+nav li a:hover .dombra,nav li a:focus-visible .dombra,nav li a:active .dombra{width:40px;margin-right:.5rem;opacity:1;transform:none;animation:grow .45s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pluckLoop{0%,20%,100%{transform:translateY(0)}2%{transform:translateY(-1.3px)}5%{transform:translateY(1.1px)}8%{transform:translateY(-.9px)}11%{transform:translateY(.65px)}14%{transform:translateY(-.4px)}17%{transform:translateY(.2px)}}
+@keyframes sway{50%{transform:rotate(-4deg) translateY(-1px)}}
+/* "Плейлистке өту" түймесіндегі домбыра әрқашан тірі: тербеледі, ішектері үзбей шертіледі */
+.btn .dombra{width:52px;margin-right:.7rem;opacity:1;transform:none;animation:sway 4s ease-in-out infinite}
+.btn .d-str{animation:pluckLoop 3.2s linear infinite}
+.btn .d-str2{animation-delay:.07s}
+.btn:hover .d-str,.btn:focus-visible .d-str{animation:pluck .7s ease-out infinite}
